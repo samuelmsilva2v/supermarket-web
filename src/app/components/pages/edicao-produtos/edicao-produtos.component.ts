@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { corDaCategoria } from '../../../utils/categoria-cor';
 import { UNIDADES_MEDIDA } from '../../../utils/unidade-medida';
@@ -14,7 +14,8 @@ import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    ErroCampoComponent
+    ErroCampoComponent,
+    RouterLink
   ],
   templateUrl: './edicao-produtos.component.html',
   styleUrl: './edicao-produtos.component.css'
@@ -64,7 +65,7 @@ export class EdicaoProdutosComponent {
   form = new FormGroup({
     nome: new FormControl('', [Validators.required, Validators.maxLength(100)]),
     preco: new FormControl('', [Validators.required, Validators.min(0.01)]),
-    quantidade: new FormControl('', [Validators.required, Validators.min(0)]),
+    quantidade: new FormControl({ value: '', disabled: true }),
     unidadeMedida: new FormControl('', [Validators.required]),
     categoriaId: new FormControl('', [Validators.required])
   })
@@ -77,11 +78,6 @@ export class EdicaoProdutosComponent {
   mensagensPreco = {
     required: 'O preço do produto é obrigatório',
     min: 'O preço do produto deve ser maior que zero'
-  };
-
-  mensagensQuantidade = {
-    required: 'A quantidade do produto é obrigatória',
-    min: 'A quantidade do produto não pode ser negativa'
   };
 
   mensagensUnidadeMedida = {
@@ -104,7 +100,7 @@ export class EdicaoProdutosComponent {
       return;
     }
 
-    this.http.put(`${endpoints.produto}/${this.id}`, this.form.value)
+    this.http.put(`${endpoints.produto}/${this.id}`, this.form.getRawValue())
       .subscribe({
         next: (data: any) => {
           this.erros = null;

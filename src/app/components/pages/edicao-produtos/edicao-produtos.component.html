@@ -46,7 +46,7 @@
                             <div class="input-group">
                                 <div class="form-floating">
                                     <input type="number" formControlName="quantidade" class="form-control numero" id="quantidade"
-                                        placeholder=" " required>
+                                        placeholder=" ">
                                     <label for="quantidade">Quantidade</label>
                                 </div>
 
@@ -63,8 +63,9 @@
                                 </div>
                             </div>
 
-                            <app-erro-campo [controle]="form.controls.quantidade" [mensagens]="mensagensQuantidade"
-                                [erroServidor]="erros?.quantidade"></app-erro-campo>
+                            <div class="form-text">
+                                Para alterar o estoque, registre uma <a routerLink="/pages/movimentacao-estoque">movimentação de estoque</a>.
+                            </div>
                             <app-erro-campo [controle]="form.controls.unidadeMedida" [mensagens]="mensagensUnidadeMedida"
                                 [erroServidor]="erros?.unidadeMedida"></app-erro-campo>
                         </div>
