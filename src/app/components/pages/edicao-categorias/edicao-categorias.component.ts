@@ -5,6 +5,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { ActivatedRoute, Router } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 @Component({
   selector: 'app-edicao-categorias',
@@ -65,13 +66,7 @@ export class EdicaoCategoriasComponent {
         },
         error: (e) => {
           this.mensagem = '';
-          if (typeof e.error === 'string') {
-            this.erros = null;
-            this.erroGeral = e.error;
-          } else {
-            this.erros = e.error;
-            this.erroGeral = '';
-          }
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
         }
       });
   }

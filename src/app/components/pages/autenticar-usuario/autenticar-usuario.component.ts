@@ -6,6 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
 import { SessaoUsuarioService } from '../../../services/sessao-usuario.service';
+import { separarErros } from '../../../utils/erro-api';
 
 @Component({
   selector: 'app-autenticar-usuario',
@@ -61,12 +62,7 @@ export class AutenticarUsuarioComponent {
           this.router.navigate(['/pages/dashboard']);
         },
         error: (e) => {
-          if(typeof e.error === "string") {              
-            this.mensagem = e.error;
-          }
-          else {
-            this.erros = e.error;              
-          }
+          ({ erroGeral: this.mensagem, erros: this.erros } = separarErros(e));
         }
       });
   }

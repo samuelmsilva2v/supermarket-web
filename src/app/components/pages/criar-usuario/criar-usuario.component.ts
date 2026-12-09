@@ -5,6 +5,7 @@ import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModu
 import { Router } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 function senhasIguaisValidator(grupo: AbstractControl): ValidationErrors | null {
   const senha = grupo.get('senha')?.value;
@@ -91,11 +92,7 @@ export class CriarUsuarioComponent {
           this.form.reset({ perfil: 'Operador' });
         },
         error: (e) => {
-          if(typeof e.error === "string") {
-            this.mensagemErro = e.error;
-          } else {
-            this.erros = e.error;
-          }
+          ({ erroGeral: this.mensagemErro, erros: this.erros } = separarErros(e));
         }
       });
   }

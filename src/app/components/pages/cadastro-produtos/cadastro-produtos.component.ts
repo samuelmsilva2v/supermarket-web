@@ -7,6 +7,7 @@ import { endpoints } from '../../../configurations/environment';
 import { corDaCategoria } from '../../../utils/categoria-cor';
 import { UNIDADES_MEDIDA } from '../../../utils/unidade-medida';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 @Component({
   selector: 'app-cadastro-produtos',
@@ -92,13 +93,7 @@ export class CadastroProdutosComponent {
         },
         error: (e) => {
           this.mensagem = '';
-          if (typeof e.error === 'string') {
-            this.erros = null;
-            this.erroGeral = e.error;
-          } else {
-            this.erros = e.error;
-            this.erroGeral = '';
-          }
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
         }
       });
   }

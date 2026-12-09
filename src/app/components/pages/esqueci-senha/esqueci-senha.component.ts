@@ -5,6 +5,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { RouterLink } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 @Component({
   selector: 'app-esqueci-senha',
@@ -68,11 +69,7 @@ export class EsqueciSenhaComponent {
         },
         error: (e) => {
           this.enviando = false;
-          if (typeof e.error === 'string') {
-            this.erroGeral = e.error;
-          } else {
-            this.erros = e.error;
-          }
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
         }
       });
   }
@@ -95,11 +92,7 @@ export class EsqueciSenhaComponent {
         },
         error: (e) => {
           this.enviando = false;
-          if (typeof e.error === 'string') {
-            this.erroGeral = e.error;
-          } else {
-            this.erros = e.error;
-          }
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
         }
       });
   }

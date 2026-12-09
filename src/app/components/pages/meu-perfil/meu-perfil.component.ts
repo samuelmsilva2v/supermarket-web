@@ -5,6 +5,7 @@ import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModu
 import { endpoints } from '../../../configurations/environment';
 import { SessaoUsuarioService } from '../../../services/sessao-usuario.service';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 function novaSenhaConfirmadaValidator(grupo: AbstractControl): ValidationErrors | null {
   const novaSenha = grupo.get('novaSenha')?.value;
@@ -120,11 +121,7 @@ export class MeuPerfilComponent {
           this.mensagemSucessoDados = 'Seus dados foram atualizados com sucesso.';
         },
         error: (e) => {
-          if (typeof e.error === 'string') {
-            this.erroGeralDados = e.error;
-          } else {
-            this.errosDados = e.error;
-          }
+          ({ erroGeral: this.erroGeralDados, erros: this.errosDados } = separarErros(e));
         }
       });
   }
@@ -148,11 +145,7 @@ export class MeuPerfilComponent {
           this.senhaForm.reset();
         },
         error: (e) => {
-          if (typeof e.error === 'string') {
-            this.erroGeralSenha = e.error;
-          } else {
-            this.errosSenha = e.error;
-          }
+          ({ erroGeral: this.erroGeralSenha, erros: this.errosSenha } = separarErros(e));
         }
       });
   }
