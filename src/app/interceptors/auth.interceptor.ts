@@ -1,22 +1,14 @@
 import { HttpInterceptorFn } from "@angular/common/http";
+import { inject } from "@angular/core";
+import { SessaoUsuarioService } from "../services/sessao-usuario.service";
 import { supermarketApi } from "../configurations/environment";
 
 export const AuthInterceptor : HttpInterceptorFn = (req, next) => {
 
-    if(req.url.includes(supermarketApi)) {
+    const usuario = inject(SessaoUsuarioService).dados();
 
-        var data = sessionStorage.getItem('usuario') as string;
-
-        // Só anexar o TOKEN se já existir um usuário autenticado (evita quebrar login/cadastro)
-        if(data) {
-            var json = JSON.parse(data);
-
-            const request = req.clone({
-                setHeaders: { Authorization : 'Bearer ' + json.token }
-            });
-
-            return next(request);
-        }
+    if(req.url.includes(supermarketApi) && usuario) {
+        return next(req.clone({ setHeaders: { Authorization : 'Bearer ' + usuario.token } }));
     }
 
     return next(req);

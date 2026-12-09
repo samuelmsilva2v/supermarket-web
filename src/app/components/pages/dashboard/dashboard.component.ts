@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { Chart, ChartModule } from 'angular-highcharts';
 import { corDaCategoria } from '../../../utils/categoria-cor';
+import { SessaoUsuarioService } from '../../../services/sessao-usuario.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -26,7 +27,7 @@ export class DashboardComponent {
   // Exposto para uso no template (expressões de template só chamam membros do componente, não funções importadas soltas)
   corDaCategoria = corDaCategoria;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private sessaoService: SessaoUsuarioService) { }
 
   get temEstoque(): boolean {
     return this.dados.some(item => item.qtdProdutos > 0);
@@ -34,10 +35,7 @@ export class DashboardComponent {
 
   ngOnInit() {
 
-    const usuario = sessionStorage.getItem('usuario');
-    if (usuario) {
-      this.nomeUsuario = JSON.parse(usuario).nome;
-    }
+    this.nomeUsuario = this.sessaoService.dados()?.nome ?? '';
 
     this.http.get(endpoints.dashboard_categorias)
       .subscribe({

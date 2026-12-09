@@ -2,9 +2,10 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { SessaoUsuarioService } from '../../../services/sessao-usuario.service';
 
 @Component({
   selector: 'app-autenticar-usuario',
@@ -23,7 +24,11 @@ export class AutenticarUsuarioComponent {
   mensagem: string = '';
   erros: any = null;
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private sessaoService: SessaoUsuarioService
+  ) { }
 
   form = new FormGroup({
     username : new FormControl('', [Validators.required]),
@@ -52,8 +57,8 @@ export class AutenticarUsuarioComponent {
     this.http.post(endpoints.autenticar_usuario, this.form.value)
       .subscribe({
         next: (data: any) => {
-          sessionStorage.setItem('usuario', JSON.stringify(data));
-          location.href = '/pages/dashboard';
+          this.sessaoService.salvar(data);
+          this.router.navigate(['/pages/dashboard']);
         },
         error: (e) => {
           if(typeof e.error === "string") {              
