@@ -5,6 +5,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { RouterLink } from '@angular/router';
 import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 @Component({
   selector: 'app-esqueci-senha',
@@ -21,7 +22,7 @@ import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component
 export class EsqueciSenhaComponent {
 
   enviando: boolean = false;
-  enviado: boolean = false;
+  etapa: 'email' | 'codigo' | 'concluido' = 'email';
   erroGeral: string = '';
   erros: any = null;
 
@@ -31,9 +32,23 @@ export class EsqueciSenhaComponent {
     email: new FormControl('', [Validators.required, Validators.email])
   });
 
+  codigoForm = new FormGroup({
+    codigo: new FormControl('', [Validators.required]),
+    novaSenha: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$%^&+=!])(?!.*\s).{8,}$/)])
+  });
+
   mensagensEmail = {
     required: 'Por favor, informe o seu e-mail.',
     email: 'Por favor, informe um endereço de e-mail válido.'
+  };
+
+  mensagensCodigo = {
+    required: 'Por favor, informe o código recebido por e-mail.'
+  };
+
+  mensagensNovaSenha = {
+    required: 'Por favor, informe a nova senha.',
+    pattern: 'Informe a nova senha com letras minúsculas, maiúsculas, números, símbolos e pelo menos 8 caracteres.'
   };
 
   onSubmit() {
@@ -50,15 +65,34 @@ export class EsqueciSenhaComponent {
       .subscribe({
         next: () => {
           this.enviando = false;
-          this.enviado = true;
+          this.etapa = 'codigo';
         },
         error: (e) => {
           this.enviando = false;
-          if (typeof e.error === 'string') {
-            this.erroGeral = e.error;
-          } else {
-            this.erros = e.error;
-          }
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
+        }
+      });
+  }
+
+  onSubmitCodigo() {
+    if (this.codigoForm.invalid) {
+      this.codigoForm.markAllAsTouched();
+      return;
+    }
+
+    this.enviando = true;
+    this.erroGeral = '';
+    this.erros = null;
+
+    this.http.post(endpoints.redefinir_senha, { email: this.form.value.email, ...this.codigoForm.value })
+      .subscribe({
+        next: () => {
+          this.enviando = false;
+          this.etapa = 'concluido';
+        },
+        error: (e) => {
+          this.enviando = false;
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
         }
       });
   }

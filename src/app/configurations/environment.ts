@@ -8,6 +8,7 @@ export const endpoints = {
     dashboard_categorias : `${supermarketApi}/api/dashboard/produtos-categoria`,
     autenticar_usuario : `${supermarketApi}/api/usuario/autenticar`,
     esqueci_senha : `${supermarketApi}/api/usuario/esqueci-senha`,
+    redefinir_senha : `${supermarketApi}/api/usuario/redefinir-senha`,
     criar_usuario : `${supermarketApi}/api/usuario/criar`,
     usuario : `${supermarketApi}/api/usuario`,
     consultar_usuarios : `${supermarketApi}/api/usuario`,

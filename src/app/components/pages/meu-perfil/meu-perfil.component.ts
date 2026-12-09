@@ -5,6 +5,7 @@ import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModu
 import { endpoints } from '../../../configurations/environment';
 import { SessaoUsuarioService } from '../../../services/sessao-usuario.service';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
+import { separarErros } from '../../../utils/erro-api';
 
 function novaSenhaConfirmadaValidator(grupo: AbstractControl): ValidationErrors | null {
   const novaSenha = grupo.get('novaSenha')?.value;
@@ -42,9 +43,9 @@ export class MeuPerfilComponent {
   ) { }
 
   dadosForm = new FormGroup({
-    nome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(150)]),
-    sobrenome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(150)]),
-    email: new FormControl('', [Validators.required, Validators.email])
+    nome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]),
+    sobrenome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]),
+    email: new FormControl('', [Validators.required, Validators.email, Validators.maxLength(50)])
   });
 
   senhaForm = new FormGroup({
@@ -55,17 +56,20 @@ export class MeuPerfilComponent {
 
   mensagensNome = {
     required: 'Por favor, informe o seu nome.',
-    minlength: 'O nome deve ter no mínimo 2 caracteres.'
+    minlength: 'O nome deve ter no mínimo 2 caracteres.',
+    maxlength: 'O nome deve ter no máximo 50 caracteres.'
   };
 
   mensagensSobrenome = {
     required: 'Por favor, informe o seu sobrenome.',
-    minlength: 'O sobrenome deve ter no mínimo 2 caracteres.'
+    minlength: 'O sobrenome deve ter no mínimo 2 caracteres.',
+    maxlength: 'O sobrenome deve ter no máximo 50 caracteres.'
   };
 
   mensagensEmail = {
     required: 'Por favor, informe o seu e-mail.',
-    email: 'Por favor, informe um endereço de e-mail válido.'
+    email: 'Por favor, informe um endereço de e-mail válido.',
+    maxlength: 'O e-mail deve ter no máximo 50 caracteres.'
   };
 
   mensagensSenhaAtual = {
@@ -117,11 +121,7 @@ export class MeuPerfilComponent {
           this.mensagemSucessoDados = 'Seus dados foram atualizados com sucesso.';
         },
         error: (e) => {
-          if (typeof e.error === 'string') {
-            this.erroGeralDados = e.error;
-          } else {
-            this.errosDados = e.error;
-          }
+          ({ erroGeral: this.erroGeralDados, erros: this.errosDados } = separarErros(e));
         }
       });
   }
@@ -145,11 +145,7 @@ export class MeuPerfilComponent {
           this.senhaForm.reset();
         },
         error: (e) => {
-          if (typeof e.error === 'string') {
-            this.erroGeralSenha = e.error;
-          } else {
-            this.errosSenha = e.error;
-          }
+          ({ erroGeral: this.erroGeralSenha, erros: this.errosSenha } = separarErros(e));
         }
       });
   }

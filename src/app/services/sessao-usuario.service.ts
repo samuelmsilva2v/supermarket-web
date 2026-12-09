@@ -25,6 +25,11 @@ export class SessaoUsuarioService {
     return bruto ? JSON.parse(bruto) : null;
   }
 
+  salvar(usuario: UsuarioSessao): void {
+    sessionStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(usuario));
+    this.usuario.set(usuario);
+  }
+
   // Mescla os campos editáveis no usuário da sessão e propaga a mudança (ex.: navbar) sem exigir reload
   atualizarDados(parcial: Partial<Pick<UsuarioSessao, 'nome' | 'email'>>): void {
     const atual = this.usuario();

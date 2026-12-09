@@ -10,10 +10,10 @@
 
     <div class="card card-etiqueta p-4" style="width: 100%; max-width: 400px;">
 
-        <ng-container *ngIf="!enviado; else confirmacao">
+        <ng-container *ngIf="etapa === 'email'">
 
             <h3 class="fonte-titulo text-center mb-1">Esqueci minha senha</h3>
-            <p class="text-center text-muted">Informe seu e-mail cadastrado e enviaremos uma nova senha de acesso.</p>
+            <p class="text-center text-muted">Informe seu e-mail cadastrado e enviaremos um código para redefinir sua senha.</p>
 
             <div *ngIf="erroGeral" class="alert alert-danger py-2">{{ erroGeral }}</div>
 
@@ -31,7 +31,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid || enviando">
-                    {{ enviando ? 'Enviando...' : 'Enviar nova senha' }}
+                    {{ enviando ? 'Enviando...' : 'Enviar código' }}
                 </button>
             </form>
 
@@ -41,14 +41,59 @@
 
         </ng-container>
 
-        <ng-template #confirmacao>
+        <ng-container *ngIf="etapa === 'codigo'">
+
             <h3 class="fonte-titulo text-center mb-1">Verifique seu e-mail</h3>
-            <p class="text-center text-muted mb-4">
-                Enviamos uma nova senha de acesso para o e-mail informado.
+            <p class="text-center text-muted">
+                Enviamos um código para {{ form.value.email }}. Ele vale por 15 minutos.
             </p>
 
-            <a routerLink="/pages/autenticar-usuario" class="btn btn-primary w-100">Voltar para o login</a>
-        </ng-template>
+            <div *ngIf="erroGeral" class="alert alert-danger py-2">{{ erroGeral }}</div>
+
+            <form [formGroup]="codigoForm" (ngSubmit)="onSubmitCodigo()">
+
+                <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text" formControlName="codigo" class="form-control numero" id="codigo"
+                            placeholder=" " autocomplete="one-time-code" required>
+                        <label for="codigo">Código</label>
+                    </div>
+
+                    <app-erro-campo [controle]="codigoForm.controls.codigo" [mensagens]="mensagensCodigo"
+                        [erroServidor]="erros?.codigo"></app-erro-campo>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="password" formControlName="novaSenha" class="form-control" id="novaSenha"
+                            placeholder=" " autocomplete="new-password" required>
+                        <label for="novaSenha">Nova senha</label>
+                    </div>
+                    <div class="form-text">Mín. 8 caracteres, com maiúscula, número e símbolo.</div>
+
+                    <app-erro-campo [controle]="codigoForm.controls.novaSenha" [mensagens]="mensagensNovaSenha"
+                        [erroServidor]="erros?.novaSenha"></app-erro-campo>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" [disabled]="codigoForm.invalid || enviando">
+                    {{ enviando ? 'Salvando...' : 'Redefinir senha' }}
+                </button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+                <button type="button" class="btn btn-link p-0" (click)="etapa = 'email'">Não recebi o código</button>
+            </p>
+
+        </ng-container>
+
+        <ng-container *ngIf="etapa === 'concluido'">
+            <h3 class="fonte-titulo text-center mb-1">Senha redefinida</h3>
+            <p class="text-center text-muted mb-4">
+                Sua nova senha já está valendo. Entre com ela para acessar o sistema.
+            </p>
+
+            <a routerLink="/pages/autenticar-usuario" class="btn btn-primary w-100">Ir para o login</a>
+        </ng-container>
 
     </div>
 

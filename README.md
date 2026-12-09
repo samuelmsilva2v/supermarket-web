@@ -26,7 +26,7 @@
 
 * **Movimentação de estoque:** registro de entradas e saídas, com histórico paginado por produto.
 
-* **Login e recuperação de senha:** autenticação por username/senha, com opção de solicitar uma nova senha por e-mail em caso de esquecimento.
+* **Login e recuperação de senha:** autenticação por username/senha, com opção de redefinir a senha por um código de uso único enviado por e-mail em caso de esquecimento.
 
 * **Meu perfil (autoatendimento):** qualquer usuário autenticado edita o próprio nome/sobrenome/e-mail e troca a própria senha, sem depender de um administrador. A navbar reflete as mudanças na hora, sem precisar recarregar a página.
 
@@ -61,7 +61,7 @@ No front-end especificamente:
 | Rota                             | Acesso                  | Descrição                                              |
 |-----------------------------------|--------------------------|-----------------------------------------------------------|
 | `/pages/autenticar-usuario`      | Pública                  | Login                                                      |
-| `/pages/esqueci-senha`           | Pública                  | Solicitar uma nova senha por e-mail                        |
+| `/pages/esqueci-senha`           | Pública                  | Redefinir a senha com um código enviado por e-mail         |
 | `/pages/dashboard`               | Autenticado              | Painel com gráfico de produtos por categoria               |
 | `/pages/consulta-produtos`       | Autenticado              | Consulta de produtos, com filtros                          |
 | `/pages/cadastro-produtos`       | Autenticado              | Cadastro de produto                                        |
@@ -130,7 +130,7 @@ ng test
 
 * **Stock movements:** register inbound/outbound movements, with a paginated history per product.
 
-* **Login and password recovery:** username/password authentication, with the option to request a new password by e-mail if forgotten.
+* **Login and password recovery:** username/password authentication, with the option to reset the password using a one-time code sent by e-mail if forgotten.
 
 * **My profile (self-service):** any authenticated user edits their own name/surname/e-mail and changes their own password, without needing an administrator. The navbar reflects changes instantly, no page reload required.
 
@@ -165,7 +165,7 @@ On the front-end specifically:
 | Route                             | Access                  | Description                                              |
 |-------------------------------------|---------------------------|---------------------------------------------------------------|
 | `/pages/autenticar-usuario`        | Public                    | Login                                                          |
-| `/pages/esqueci-senha`             | Public                    | Request a new password by e-mail                               |
+| `/pages/esqueci-senha`             | Public                    | Reset the password with a code sent by e-mail                  |
 | `/pages/dashboard`                 | Authenticated             | Dashboard with a chart of products by category                |
 | `/pages/consulta-produtos`         | Authenticated             | Product search, with filters                                   |
 | `/pages/cadastro-produtos`         | Authenticated             | Product registration                                           |

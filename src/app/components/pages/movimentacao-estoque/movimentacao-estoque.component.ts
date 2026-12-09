@@ -6,6 +6,7 @@ import { endpoints } from '../../../configurations/environment';
 import { ErroCampoComponent } from '../../shared/erro-campo/erro-campo.component';
 import { PaginacaoComponent } from '../../shared/paginacao/paginacao.component';
 import { PaginaResponse } from '../../../models/pagina-response.model';
+import { separarErros } from '../../../utils/erro-api';
 
 @Component({
   selector: 'app-movimentacao-estoque',
@@ -138,13 +139,7 @@ export class MovimentacaoEstoqueComponent {
         },
         error: (e) => {
           this.mensagem = '';
-          if (typeof e.error === 'string') {
-            this.erros = null;
-            this.erroGeral = e.error;
-          } else {
-            this.erros = e.error;
-            this.erroGeral = '';
-          }
+          ({ erroGeral: this.erroGeral, erros: this.erros } = separarErros(e));
         }
       });
   }
