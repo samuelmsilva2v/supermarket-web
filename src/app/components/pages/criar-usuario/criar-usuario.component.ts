@@ -32,10 +32,10 @@ export class CriarUsuarioComponent {
   constructor(private http: HttpClient, private router: Router) { }
 
   form = new FormGroup({
-    nome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(150)]),
-    sobrenome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(150)]),
+    nome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]),
+    sobrenome: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]),
     username: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]),
-    email: new FormControl('', [Validators.required, Validators.email]),
+    email: new FormControl('', [Validators.required, Validators.email, Validators.maxLength(50)]),
     perfil: new FormControl('Operador', [Validators.required]),
     senha: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$%^&+=!])(?!.*\s).{8,}$/)]),
     senhaConfirmacao: new FormControl('', [Validators.required])
@@ -43,22 +43,26 @@ export class CriarUsuarioComponent {
 
   mensagensNome = {
     required: 'Por favor, informe o nome do usuário.',
-    minlength: 'O nome deve ter no mínimo 2 caracteres.'
+    minlength: 'O nome deve ter no mínimo 2 caracteres.',
+    maxlength: 'O nome deve ter no máximo 50 caracteres.'
   };
 
   mensagensSobrenome = {
     required: 'Por favor, informe o sobrenome do usuário.',
-    minlength: 'O sobrenome deve ter no mínimo 2 caracteres.'
+    minlength: 'O sobrenome deve ter no mínimo 2 caracteres.',
+    maxlength: 'O sobrenome deve ter no máximo 50 caracteres.'
   };
 
   mensagensUsername = {
     required: 'Por favor, informe o username do usuário.',
-    minlength: 'O username deve ter no mínimo 3 caracteres.'
+    minlength: 'O username deve ter no mínimo 3 caracteres.',
+    maxlength: 'O username deve ter no máximo 50 caracteres.'
   };
 
   mensagensEmail = {
     required: 'Por favor, informe o e-mail do usuário.',
-    email: 'Por favor, informe um endereço de e-mail válido.'
+    email: 'Por favor, informe um endereço de e-mail válido.',
+    maxlength: 'O e-mail deve ter no máximo 50 caracteres.'
   };
 
   mensagensSenha = {
